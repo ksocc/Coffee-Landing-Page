@@ -26,10 +26,10 @@ h2 { font-size: 50px; line-height: 50px; text-align: center; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   font-family: 'Rubik', sans-serif; font-size: 20px; line-height: 20px; letter-spacing: var(--ls);
-  padding: 20px 30px; border-radius: 10px; cursor: pointer; border: 1px solid var(--orange);
+  padding: 20px 30px; border-radius: 10px; cursor: pointer; border: 0;
 }
 .btn-fill { background: var(--orange); color: #fff; }
-.btn-outline { background: transparent; color: var(--orange); gap: 10px; width: 182px; height: 60px; padding: 0; }
+.btn-outline { background: transparent; color: var(--orange); gap: 10px; width: 182px; height: 60px; padding: 0; flex-shrink: 0; white-space: nowrap; border: 1px solid var(--orange); }
 .btn-outline img { width: 32px; height: 32px; }
 
 .navbar {
@@ -141,14 +141,15 @@ h2 { font-size: 50px; line-height: 50px; text-align: center; }
   .menu { min-height: 788px; padding: 58px 50px 70px; }
   .menu-top { margin: 15px 7px 21px 0; }
   .cards { gap: 40px; }
-  .card { padding: 17px; }
+  .card { padding: 17px 17px 20px; }
+  .card-bottom .btn-outline { margin-right: -5px; }
   .card-img { height: 242px; }
   .card h3 { margin-top: 13px; font-size: 25px; }
   .rating { margin-top: 0; }
   .card p { margin-top: 5px; height: 80px; font-size: 15px; line-height: 20px; }
   .card-bottom { margin-top: 17px; }
   .price { font-size: 35px; }
-  .btn-outline { width: 146px; height: 50px; padding: 10px 15px; font-size: 15px; line-height: 20px; gap: 10px; }
+  .btn-outline { width: 146px; min-width: 146px; height: 50px; padding: 0 15px; font-size: 15px; line-height: 20px; gap: 10px; }
   .btn-outline img { width: 30px; height: 30px; }
 
   .footer { padding: 53px 50px 0; min-height: 447px; }
@@ -188,17 +189,17 @@ h2 { font-size: 50px; line-height: 50px; text-align: center; }
 
   .hero { height: 844px; }
   .hero-bg { inset: -1.7% -24.4% -1.7% -24.6%; }
-  .hero h1 { top: 177px; left: 55px; right: 56px; font-size: 50px; line-height: 42px; white-space: normal; }
+  .hero h1 { top: 177px; left: 55px; right: 56px; font-size: 50px; line-height: normal; white-space: normal; }
   .scroll { width: 50px; height: 50px; bottom: 53px; }
   .scroll-arrow { left: 13.57px; top: 13.57px; width: 22.86px; height: 22.86px; }
 
-  .about { height: auto; flex-direction: column; align-items: center; padding: 30px 20px 37px; gap: 0; }
+  .about { height: auto; flex-direction: column; align-items: center; padding: 30px 20px 38px; gap: 0; }
   .about h2 { order: 0; text-align: center; width: 100%; }
   .about-text { display: contents; }
   .about-text h2 { order: 0; }
   .about-img { order: 1; width: 100%; max-width: 349px; height: 313px; margin-top: 9px; }
-  .about p { order: 2; height: auto; margin-top: 25px; font-size: 15px; line-height: 18.4px; }
-  .about .btn { order: 3; margin-top: 25px; padding: 15px 30px; font-size: 15px; }
+  .about p { order: 2; height: auto; margin-top: 25px; font-size: 15px; line-height: 20px; text-align: center; }
+  .about .btn { order: 3; margin-top: 30px; padding: 15px 30px; font-size: 15px; }
 
   .features { min-height: 0; padding: 14px 22px 36px; }
   .features-grid { margin-top: 23px; grid-template-columns: 1fr; }
@@ -206,13 +207,16 @@ h2 { font-size: 50px; line-height: 50px; text-align: center; }
   .feature + .feature { margin-top: 19px; padding-top: 19px; border-top: 1px solid rgba(255, 244, 216, .4); }
   .f-icon { width: 100px; height: 100px; }
   .feature h3 { margin-top: 11px; min-height: 0; }
-  .feature p { margin-top: 11px; font-size: 16px; line-height: 20px; max-width: 317px; }
+  .feature p { margin-top: 11px; font-size: 15px; line-height: 20px; max-width: 309px; }
 
   .menu { min-height: 0; padding: 21px 20px 46px; }
   .menu-top { margin: 9px 5px 16px 0; }
   .menu-top .btn { padding: 15px; font-size: 15px; }
+  .opt-s { display: none; }
   .cards { grid-template-columns: 1fr; gap: 22px; }
   .card { padding: 18px 18px 16px; }
+  .card-bottom .btn-outline { margin-right: 0; }
+  .card h3, .card .rating, .card p, .card .price { margin-left: 5px; }
   .card-img { height: 249px; }
   .card h3 { margin-top: 14px; }
   .btn-outline { width: 146px; }
@@ -225,7 +229,7 @@ h2 { font-size: 50px; line-height: 50px; text-align: center; }
   .f-contact ul { margin-top: 24px; gap: 20px; }
   .f-news { padding-top: 45px; }
   .f-news input { margin-top: 19px; }
-  .f-news .btn { margin-top: 19px; padding: 15px 30px; }
+  .f-news .btn { margin-top: 19px; padding: 15px 30px; font-size: 15px; line-height: 20px; }
   .f-news .note { margin-top: 26px; }
   .footer hr { margin: 33px 2px 0; }
   .copy { padding: 19px 0 35px; }
